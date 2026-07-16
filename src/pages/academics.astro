@@ -1,0 +1,139 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import CTASection from "../components/CTASection.astro";
+import Icon from "../components/Icon.astro";
+import { streams, results, toppers, classXToppers } from "../data/school";
+
+const description =
+  "Academics at Patel Public School, Rajpura — CBSE curriculum from Nursery to Class XII with Medical, Non-Medical, Commerce and Humanities streams. 100% Class X pass rate in 2026.";
+
+const stages = [
+  { name: "Kindergarten", grades: "Nursery – UKG", note: "Activity-based, play-way learning with thematic classrooms and spoken-English focus.", icon: "palette" },
+  { name: "Primary", grades: "Class 1 – 5", note: "Strong foundations in language, numeracy and curiosity through continuous evaluation.", icon: "book" },
+  { name: "Middle", grades: "Class 6 – 8", note: "Concept-driven learning across sciences, humanities and computer education.", icon: "cpu" },
+  { name: "Secondary", grades: "Class 9 – 10", note: "CBSE board preparation with rigorous labs and comprehensive assessment.", icon: "flask" },
+  { name: "Senior Secondary", grades: "Class 11 – 12", note: "Four specialised streams guiding students toward their chosen careers.", icon: "trophy" },
+];
+---
+<BaseLayout title="Academics" description={description}>
+  <PageHero
+    crumb="Academics"
+    eyebrow="Academics"
+    title="A CBSE education, built on evidence — not adjectives."
+    intro="From the play-way Kindergarten to four senior-secondary streams, our curriculum is designed for the all-round, harmonious development of every child."
+  />
+
+  <!-- Stages -->
+  <section class="container-page py-16 md:py-24">
+    <SectionHeading eyebrow="The journey" title="From Nursery to Class XII" />
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+      {stages.map((s) => (
+        <article class="card p-6 flex flex-col">
+          <div class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-brand-50 text-brand-700">
+            <Icon name={s.icon} size={22} />
+          </div>
+          <p class="mt-4 text-sm font-semibold uppercase tracking-[0.1em] text-accent-700">{s.grades}</p>
+          <h3 class="mt-1 text-lg">{s.name}</h3>
+          <p class="mt-2 text-ink-soft text-[0.92rem] leading-relaxed flex-1">{s.note}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Streams -->
+  <section class="bg-white border-y border-brand-900/8 py-16 md:py-24">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Senior secondary"
+        title="Choose your stream"
+        intro="Specialist faculty and well-equipped laboratories support each path. We cater to Medical, Non-Medical, Humanities and Commerce — including Financial Market Management."
+      />
+      <div class="mt-12 grid sm:grid-cols-2 gap-5">
+        {streams.map((s, i) => (
+          <article class="card p-7 flex gap-5">
+            <span class="font-display text-4xl text-accent-300 shrink-0">0{i + 1}</span>
+            <div>
+              <h3 class="text-xl">{s.name}</h3>
+              <p class="mt-2 text-ink-soft leading-relaxed">{s.desc}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="results" class="container-page py-16 md:py-24 scroll-mt-24">
+    <SectionHeading
+      eyebrow="Proof, not promises"
+      title="Board examination results"
+      intro="Figures as declared in the school's CBSE Mandatory Public Disclosure. Consistency is the point."
+    />
+
+    <div class="mt-12 grid lg:grid-cols-2 gap-8">
+      {[
+        { label: "Class X", rows: results.classX },
+        { label: "Class XII", rows: results.classXII },
+      ].map((tbl) => (
+        <div class="card overflow-hidden">
+          <div class="px-6 py-4 bg-brand-800 flex items-center justify-between">
+            <h3 class="heading-light text-lg">{tbl.label}</h3>
+            <Icon name="trophy" size={20} class="text-accent-300" />
+          </div>
+          <table class="w-full text-left">
+            <thead>
+              <tr class="text-sm text-ink-soft border-b border-brand-900/10">
+                <th scope="col" class="px-6 py-3 font-semibold">Year</th>
+                <th scope="col" class="px-6 py-3 font-semibold">Registered</th>
+                <th scope="col" class="px-6 py-3 font-semibold">Passed</th>
+                <th scope="col" class="px-6 py-3 font-semibold">Pass %</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tbl.rows.map((r) => (
+                <tr class="border-b border-brand-900/6 last:border-0">
+                  <td class="px-6 py-4 font-semibold text-ink">{r.year}</td>
+                  <td class="px-6 py-4 text-ink-soft">{r.registered}</td>
+                  <td class="px-6 py-4 text-ink-soft">{r.passed}</td>
+                  <td class="px-6 py-4"><span class="font-display text-xl text-brand-700">{r.pct}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </div>
+
+    <!-- Toppers -->
+    <div class="mt-10">
+      <h3 class="text-title">Class X academic achievers — 2025–26</h3>
+      <div class="mt-5 grid sm:grid-cols-3 gap-5">
+        {classXToppers.map((t) => (
+          <div class="card p-6 text-center">
+            <span class="inline-block text-xs font-semibold uppercase tracking-[0.1em] text-accent-700 bg-accent-100 rounded-full px-3 py-1">{t.rank}</span>
+            <p class="font-display text-4xl text-brand-800 mt-3">{t.score}</p>
+            <p class="mt-2 font-semibold text-ink">{t.name}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-10">
+      <h3 class="text-title">Class XII stream toppers — 2025–26</h3>
+      <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {toppers.map((t) => (
+          <div class="card p-6 text-center">
+            {t.badge && <span class="inline-block text-xs font-semibold uppercase tracking-[0.1em] text-accent-700 bg-accent-100 rounded-full px-3 py-1">{t.badge}</span>}
+            <p class="font-display text-4xl text-brand-800 mt-3">{t.score}</p>
+            <p class="mt-2 font-semibold text-ink">{t.name}</p>
+            <p class="text-sm text-ink-soft">{t.stream}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { navLinks } from "../data/school";
+---
+<BaseLayout
+  title="Page not found"
+  description="The page you're looking for could not be found at Patel Public School, Rajpura."
+>
+  <section class="bg-paper-grad">
+    <div class="container-page py-28 md:py-36 text-center">
+      <p class="font-display text-[7rem] leading-none text-brand-800">404</p>
+      <h1 class="text-display mt-2">We couldn't find that page.</h1>
+      <p class="mt-4 max-w-lg mx-auto text-lg text-ink-soft">
+        The link may be broken or the page may have moved. Try one of these instead:
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/" class="btn btn-primary">Back to home <Icon name="arrow" size={18} /></a>
+        {navLinks.map((l) => (
+          <a href={l.href} class="btn btn-ghost">{l.label}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

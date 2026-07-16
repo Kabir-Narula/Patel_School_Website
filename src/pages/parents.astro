@@ -1,0 +1,211 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import PdfCard from "../components/PdfCard.astro";
+import Icon from "../components/Icon.astro";
+import { formatFileSize } from "../lib/format";
+import { school, grades, results } from "../data/school";
+
+const description =
+  "Parent resources for Patel Public School, Rajpura — fee structure, book lists (2026–27), academic calendar and the CBSE Mandatory Public Disclosure.";
+
+const quickLinks = [
+  {
+    title: "Fee Structure",
+    desc: "Official fee structure for 2026–27.",
+    href: "/documents/fee-structure-2026-27.pdf",
+    icon: "document",
+    badge: "PDF",
+    size: formatFileSize("/documents/fee-structure-2026-27.pdf"),
+    external: true,
+  },
+  {
+    title: "Book List 2026–27",
+    desc: "Prescribed textbooks for all classes.",
+    href: "/documents/book-list-2026-27.pdf",
+    icon: "book",
+    badge: "PDF",
+    size: formatFileSize("/documents/book-list-2026-27.pdf"),
+    external: true,
+  },
+  {
+    title: "Academic Calendar",
+    desc: "Official 2026–27 session calendar.",
+    href: "/calendar",
+    icon: "calendar",
+    badge: "View",
+    size: undefined,
+    external: false,
+  },
+  {
+    title: "CBSE Disclosure",
+    desc: "Readable Mandatory Public Disclosure.",
+    href: "/disclosure",
+    icon: "shield",
+    badge: "View",
+    size: undefined,
+    external: false,
+  },
+];
+
+const generalInfo = [
+  ["Name of the School", "Patel Public School"],
+  ["Affiliation No.", school.affiliationNo],
+  ["School Code", school.schoolCode],
+  ["Complete Address", "Near P.M.N College, Rajpura, Punjab (140401)"],
+  ["Principal", "Ms. Chhaya Narula (M.A., B.Ed.)"],
+  ["School Email", school.contact.email],
+  ["Contact", "01762-225298, 01762-225340"],
+];
+
+const infrastructure = [
+  ["Total campus area", "12,140.57 sq. m"],
+  ["No. & size of classrooms", "70 (21 × 19)"],
+  ["No. & size of laboratories", "6 (25 × 13)"],
+  ["Internet facility", "Yes"],
+  ["Girls' toilets", "16"],
+  ["Boys' toilets", "16"],
+];
+
+const staff = [
+  ["Total teachers", "102"],
+  ["Post Graduate Teachers (PGT)", "23"],
+  ["Trained Graduate Teachers (TGT)", "35"],
+  ["Primary Teachers (PRT)", "44"],
+  ["Teacher–section ratio", "1:35"],
+  ["Special educator / Counsellor", "1 / 1"],
+];
+---
+<BaseLayout title="Parents" description={description}>
+  <PageHero
+    crumb="Parents"
+    eyebrow="For parents"
+    title="Everything you need, in one place."
+    intro="Fees, book lists, the academic calendar and our mandatory CBSE disclosures — clear, current and easy to find."
+    image="/images/hero/students.webp"
+  />
+
+  <section class="container-page py-16 md:py-24 reveal">
+    <SectionHeading
+      eyebrow="Quick access"
+      title="Downloads & documents"
+      intro="Open the calendar and disclosure as designed pages. Fee and book list open as official PDFs."
+    />
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {quickLinks.map((q) => (
+        <a
+          href={q.href}
+          target={q.external ? "_blank" : undefined}
+          rel={q.external ? "noopener" : undefined}
+          class="card p-6 flex flex-col group hover:shadow-[var(--shadow-lift)] hover:border-brand-300 transition-all duration-200"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-brand-50 text-brand-700 group-hover:bg-accent-100 group-hover:text-accent-700 transition-colors">
+              <Icon name={q.icon} size={24} />
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-50 rounded-md px-2 py-1">{q.badge}</span>
+          </div>
+          <h3 class="mt-5 text-lg text-brand-950">{q.title}</h3>
+          <p class="mt-1.5 text-ink-soft text-[0.92rem] flex-1">{q.desc}</p>
+          <div class="mt-5 pt-4 border-t border-[#ebe4df] flex items-center justify-between">
+            <span class="inline-flex items-center gap-2 font-semibold text-brand-700">
+              {q.external ? (
+                <><Icon name="download" size={18} /> Open PDF</>
+              ) : (
+                <><Icon name="arrow" size={18} /> Open page</>
+              )}
+            </span>
+            {q.size && <span class="text-xs text-ink-muted">{q.size}</span>}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Book lists -->
+  <section id="books" class="bg-section-alt border-y border-[#ebe4df] py-16 md:py-24">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Books List 2026–27"
+        title="Prescribed books"
+        intro="Download the combined book list for the 2026–27 session. Class-wise PDFs can be added by the school later."
+      />
+      <div class="mt-10">
+        <PdfCard
+          title="Book List 2026–27 (all classes)"
+          desc="Official prescribed textbooks PDF from the school."
+          file="/documents/book-list-2026-27.pdf"
+          icon="book"
+          size={formatFileSize("/documents/book-list-2026-27.pdf")}
+        />
+      </div>
+      <p class="mt-6 text-sm text-ink-muted">
+        Prefer a printed list by class? Ask the school office — or use the combined PDF above.
+      </p>
+    </div>
+  </section>
+
+  <!-- Short MPD preview + link to full page -->
+  <section id="disclosure" class="container-page py-16 md:py-24 scroll-mt-24">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHeading
+        eyebrow="Appendix IX"
+        title="Mandatory Public Disclosure"
+        intro="Affiliation, staff, infrastructure and board results — presented clearly on a dedicated page."
+      />
+      <a href="/disclosure" class="btn btn-dark">
+        Open full disclosure <Icon name="arrow" size={18} />
+      </a>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-3 gap-6">
+      {[
+        { title: "General information", rows: generalInfo },
+        { title: "Infrastructure", rows: infrastructure },
+        { title: "Teaching staff", rows: staff },
+      ].map((block) => (
+        <div class="card overflow-hidden">
+          <h3 class="px-6 py-4 bg-brand-800 heading-light text-lg">{block.title}</h3>
+          <dl class="divide-y divide-[#ebe4df]">
+            {block.rows.map(([k, v]) => (
+              <div class="px-6 py-3.5 flex justify-between gap-4">
+                <dt class="text-ink-muted text-[0.92rem]">{k}</dt>
+                <dd class="text-ink font-medium text-right text-[0.92rem]">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-8 card overflow-hidden">
+      <h3 class="px-6 py-4 bg-navy-900 heading-light text-lg">Board results — last three years</h3>
+      <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe4df]">
+        {[{ label: "Class X", rows: results.classX }, { label: "Class XII", rows: results.classXII }].map((t) => (
+          <table class="w-full text-left text-[0.92rem]">
+            <caption class="px-6 pt-4 text-left font-semibold text-ink">{t.label}</caption>
+            <thead>
+              <tr class="text-ink-muted">
+                <th scope="col" class="px-6 py-2.5 font-semibold">Year</th>
+                <th scope="col" class="px-6 py-2.5 font-semibold">Registered</th>
+                <th scope="col" class="px-6 py-2.5 font-semibold">Passed</th>
+                <th scope="col" class="px-6 py-2.5 font-semibold">Pass %</th>
+              </tr>
+            </thead>
+            <tbody>
+              {t.rows.map((r) => (
+                <tr class="border-t border-[#ebe4df]">
+                  <td class="px-6 py-2.5 font-medium text-ink">{r.year}</td>
+                  <td class="px-6 py-2.5 text-ink-soft">{r.registered}</td>
+                  <td class="px-6 py-2.5 text-ink-soft">{r.passed}</td>
+                  <td class="px-6 py-2.5 font-semibold text-brand-700">{r.pct}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

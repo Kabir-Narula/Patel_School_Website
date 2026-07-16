@@ -1,0 +1,24 @@
+{
+  "name": "patel-public-school",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Official website for Patel Public School, Rajpura — Affiliated to CBSE, New Delhi.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "images": "node scripts/optimize-images.mjs",
+    "images:enhance": "node scripts/enhance-images.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "@tailwindcss/vite": "^4.0.17",
+    "astro": "^5.6.1",
+    "tailwindcss": "^4.0.17"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.3"
+  }
+}

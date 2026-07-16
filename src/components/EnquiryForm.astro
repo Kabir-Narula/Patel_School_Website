@@ -1,0 +1,126 @@
+---
+import Icon from "./Icon.astro";
+import { grades, school } from "../data/school";
+
+interface Props {
+  variant?: "enquiry" | "contact";
+}
+const { variant = "enquiry" } = Astro.props;
+const subject =
+  variant === "enquiry"
+    ? "New Admission Enquiry — Patel Public School"
+    : "New Website Message — Patel Public School";
+---
+<form id="pps-form" class="space-y-5" novalidate>
+  <!-- Web3Forms: replace this key with the school's own access key from web3forms.com -->
+  <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+  <input type="hidden" name="subject" value={subject} />
+  <input type="hidden" name="from_name" value="Patel Public School Website" />
+  <!-- Honeypot spam trap -->
+  <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="name" class="block text-sm font-semibold text-ink mb-1.5">Parent / guardian name <span class="text-accent-600">*</span></label>
+      <input id="name" name="name" type="text" required autocomplete="name"
+        class="w-full rounded-xl border border-brand-900/15 bg-white px-4 py-3 text-ink placeholder:text-ink-soft/50 focus:border-brand-500 focus:ring-2 focus:ring-accent-200 outline-none transition"
+        placeholder="Your full name" />
+    </div>
+    <div>
+      <label for="phone" class="block text-sm font-semibold text-ink mb-1.5">Phone <span class="text-accent-600">*</span></label>
+      <input id="phone" name="phone" type="tel" required autocomplete="tel"
+        class="w-full rounded-xl border border-brand-900/15 bg-white px-4 py-3 text-ink placeholder:text-ink-soft/50 focus:border-brand-500 focus:ring-2 focus:ring-accent-200 outline-none transition"
+        placeholder="e.g. 98765 43210" />
+    </div>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="email" class="block text-sm font-semibold text-ink mb-1.5">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email"
+        class="w-full rounded-xl border border-brand-900/15 bg-white px-4 py-3 text-ink placeholder:text-ink-soft/50 focus:border-brand-500 focus:ring-2 focus:ring-accent-200 outline-none transition"
+        placeholder="you@example.com" />
+    </div>
+    {variant === "enquiry" && (
+      <div>
+        <label for="grade" class="block text-sm font-semibold text-ink mb-1.5">Class sought <span class="text-accent-600">*</span></label>
+        <select id="grade" name="grade" required
+          class="w-full rounded-xl border border-brand-900/15 bg-white px-4 py-3 text-ink focus:border-brand-500 focus:ring-2 focus:ring-accent-200 outline-none transition">
+          <option value="" disabled selected>Select a class</option>
+          {grades.map((g) => <option value={g}>{g}</option>)}
+        </select>
+      </div>
+    )}
+  </div>
+
+  <div>
+    <label for="message" class="block text-sm font-semibold text-ink mb-1.5">
+      {variant === "enquiry" ? "Anything you'd like us to know" : "Message"} {variant === "contact" && <span class="text-accent-600">*</span>}
+    </label>
+    <textarea id="message" name="message" rows="4" required={variant === "contact"}
+      class="w-full rounded-xl border border-brand-900/15 bg-white px-4 py-3 text-ink placeholder:text-ink-soft/50 focus:border-brand-500 focus:ring-2 focus:ring-accent-200 outline-none transition"
+      placeholder={variant === "enquiry" ? "Child's age, current school, questions…" : "How can we help?"}></textarea>
+  </div>
+
+  <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+    <button type="submit" class="btn btn-primary w-full sm:w-auto">
+      <span class="btn-label">{variant === "enquiry" ? "Submit enquiry" : "Send message"}</span>
+      <Icon name="arrow" size={18} />
+    </button>
+    <p class="text-sm text-ink-soft">
+      Prefer to talk? Call
+      <a href={`tel:${school.contact.phones[0].replace(/[^+\d]/g, "")}`} class="font-semibold text-brand-700 link-underline">{school.contact.phones[0]}</a>
+    </p>
+  </div>
+
+  <p id="form-status" role="status" aria-live="polite" class="hidden text-sm font-medium"></p>
+</form>
+
+<script>
+  const form = document.getElementById("pps-form") as HTMLFormElement | null;
+  const status = document.getElementById("form-status");
+  if (form && status) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+      const label = form.querySelector(".btn-label");
+      const key = (form.querySelector('[name="access_key"]') as HTMLInputElement)?.value;
+
+      status.className = "text-sm font-medium text-ink-soft";
+      status.classList.remove("hidden");
+
+      // Guard: if the access key hasn't been set yet, guide the school instead of failing silently.
+      if (!key || key.startsWith("YOUR_")) {
+        status.textContent =
+          "Form is not connected yet. Please email rajpura_pps@yahoo.co.in or call the school office. (Admin: add your Web3Forms access key.)";
+        status.className = "text-sm font-medium text-accent-700";
+        return;
+      }
+
+      btn.disabled = true;
+      if (label) label.textContent = "Sending…";
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form),
+        });
+        const data = await res.json();
+        if (data.success) {
+          form.reset();
+          status.textContent = "Thank you! Your message has reached the school office. We'll be in touch shortly.";
+          status.className = "text-sm font-medium text-green-700";
+        } else {
+          throw new Error(data.message || "Submission failed");
+        }
+      } catch (err) {
+        status.textContent =
+          "Something went wrong. Please call the school office or email rajpura_pps@yahoo.co.in.";
+        status.className = "text-sm font-medium text-red-700";
+      } finally {
+        btn.disabled = false;
+        if (label) label.textContent = "Submit enquiry";
+      }
+    });
+  }
+</script>

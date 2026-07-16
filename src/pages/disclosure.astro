@@ -1,0 +1,245 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import PdfCard from "../components/PdfCard.astro";
+import Icon from "../components/Icon.astro";
+import { formatFileSize } from "../lib/format";
+import { school, results, faculty } from "../data/school";
+
+const description =
+  "CBSE Mandatory Public Disclosure (Appendix IX) for Patel Public School, Rajpura — affiliation, results, staff and infrastructure.";
+
+const generalInfo = [
+  ["Name of the School", "Patel Public School"],
+  ["Affiliation No.", school.affiliationNo],
+  ["School Code", school.schoolCode],
+  ["Complete Address", "Near P.M.N. College, Rajpura, Punjab 140401"],
+  ["Principal", `${school.principal.name} (${school.principal.qualification})`],
+  ["School Email", school.contact.email],
+  ["Contact", "01762-225298, 01762-225340"],
+];
+
+const infrastructure = [
+  ["Total campus area", "12,140.57 sq. m"],
+  ["No. & size of classrooms", "70 (21 × 19)"],
+  ["No. & size of laboratories", "6 (25 × 13)"],
+  ["Internet facility", "Yes"],
+  ["Girls' toilets", "16"],
+  ["Boys' toilets", "16"],
+];
+
+const certificates = [
+  {
+    title: "Affiliation / OASIS details",
+    desc: "CBSE affiliation details (SARAS/OASIS) — period 01/04/2026 to 31/03/2031.",
+    file: "/documents/affiliation-letter.pdf",
+    icon: "document",
+  },
+  {
+    title: "Society registration",
+    desc: "Registrar certificate for Patel Memorial Management Society.",
+    file: "/documents/societies-registration.pdf",
+    icon: "document",
+  },
+  {
+    title: "NOC (State Govt.)",
+    desc: "No Objection Certificate from the Punjab Department of Education.",
+    file: "/documents/noc.pdf",
+    icon: "document",
+  },
+  {
+    title: "Recognition certificate",
+    desc: "RTE recognition certificate (DEO, Elementary Education).",
+    file: "/documents/recognition-certificate.pdf",
+    icon: "document",
+  },
+  {
+    title: "Building safety",
+    desc: "PWD Building Safety Certificate (Annexure–D), valid through 31/03/2026.",
+    file: "/documents/building-safety-scan.pdf",
+    icon: "shield",
+  },
+  {
+    title: "Building safety (PWD letter)",
+    desc: "Original PWD (B&R) building safety letter (Punjabi).",
+    file: "/documents/building-safety.pdf",
+    icon: "shield",
+  },
+  {
+    title: "Fire safety",
+    desc: "Punjab Fire Safety Certificate — valid till 26/11/2028.",
+    file: "/documents/fire-safety.pdf",
+    icon: "shield",
+  },
+  {
+    title: "DEO certificate",
+    desc: "Appendix-III certificate for affiliation extension (District Education Officer).",
+    file: "/documents/deo-certificate.pdf",
+    icon: "document",
+  },
+  {
+    title: "Water, health & sanitation",
+    desc: "Municipal Council NOC for cleanliness and drinking water (Apr 2025).",
+    file: "/documents/water-health-sanitation.pdf",
+    icon: "shield",
+  },
+  {
+    title: "Fee structure 2026–27",
+    desc: "Official fee structure (proposed 2026–27 vs 2025–26).",
+    file: "/documents/fee-structure-2026-27.pdf",
+    icon: "document",
+  },
+  {
+    title: "Society members list",
+    desc: "List of Patel Memorial Management Society members.",
+    file: "/documents/management-committee.pdf",
+    icon: "users",
+  },
+  {
+    title: "School Managing Committee (SMC)",
+    desc: "SMC as per affiliation bye-laws — includes parent representatives.",
+    file: "/documents/pta-members.pdf",
+    icon: "users",
+  },
+  {
+    title: "Sexual Harassment Committee",
+    desc: "Members of the school Sexual Harassment Committee.",
+    file: "/documents/sexual-harassment-committee.pdf",
+    icon: "users",
+  },
+  {
+    title: "CBSE SARAS form",
+    desc: "Official Mandatory Disclosure Details (Appendix IX form).",
+    file: "/documents/mandatory-public-disclosure.pdf",
+    icon: "shield",
+  },
+].map((c) => ({ ...c, size: formatFileSize(c.file) }));
+---
+<BaseLayout title="Mandatory Public Disclosure" description={description}>
+  <PageHero
+    crumb="CBSE Disclosure"
+    eyebrow="Appendix IX · CBSE"
+    title="Mandatory Public Disclosure"
+    intro="Clear, readable disclosure of affiliation, academics, staff and infrastructure — as required by the Central Board of Secondary Education."
+    image="/images/hero/campus.webp"
+  />
+
+  <!-- Summary strip -->
+  <section class="border-b border-[#ebe4df] bg-white">
+    <div class="container-page grid grid-cols-2 lg:grid-cols-4">
+      {[
+        { k: school.affiliationNo, v: "Affiliation No." },
+        { k: school.schoolCode, v: "School Code" },
+        { k: "102", v: "Teachers" },
+        { k: "100%", v: "Class X pass (2026)" },
+      ].map((s, i) => (
+        <div class:list={["px-5 py-8 md:px-8", i > 0 && "lg:border-l border-[#ebe4df]"]}>
+          <p class="font-display text-2xl md:text-3xl text-brand-800">{s.k}</p>
+          <p class="text-sm text-ink-muted mt-1">{s.v}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- A: General + Infrastructure + Staff -->
+  <section class="container-page py-16 md:py-24">
+    <SectionHeading
+      eyebrow="School information"
+      title="What CBSE requires us to publish"
+      intro="Presented here in a clean layout for parents and visitors. Supporting certificates can be downloaded below."
+    />
+
+    <div class="mt-12 grid lg:grid-cols-3 gap-6">
+      {[
+        { title: "A · General information", rows: generalInfo },
+        { title: "E · Infrastructure", rows: infrastructure },
+        {
+          title: "D · Teaching staff",
+          rows: [
+            ["Principal", school.principal.name],
+            ...faculty.map((f) => [f.label, String(f.value)] as [string, string]),
+            ["Teacher–section ratio", "1:35"],
+          ],
+        },
+      ].map((block) => (
+        <div class="card overflow-hidden">
+          <h2 class="px-6 py-4 bg-brand-800 heading-light text-base font-semibold tracking-wide">{block.title}</h2>
+          <dl class="divide-y divide-[#ebe4df]">
+            {block.rows.map(([k, v]) => (
+              <div class="px-6 py-3.5 flex justify-between gap-4">
+                <dt class="text-ink-muted text-[0.92rem] shrink-0 max-w-[45%]">{k}</dt>
+                <dd class="text-ink font-medium text-right text-[0.92rem]">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- C: Results -->
+  <section class="bg-section-alt border-y border-[#ebe4df] py-16 md:py-24">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="C · Result and academics"
+        title="Board examination results"
+        intro="Last three years, as declared in the Mandatory Public Disclosure."
+      />
+      <div class="mt-12 grid lg:grid-cols-2 gap-6">
+        {[
+          { label: "Result Class X", rows: results.classX },
+          { label: "Result Class XII", rows: results.classXII },
+        ].map((tbl) => (
+          <div class="card overflow-hidden">
+            <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
+              <h3 class="heading-light text-lg font-semibold">{tbl.label}</h3>
+              <Icon name="trophy" size={20} class="text-accent-300" />
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-[0.95rem]">
+                <thead>
+                  <tr class="text-ink-muted border-b border-[#ebe4df]">
+                    <th scope="col" class="px-6 py-3 font-semibold">Year</th>
+                    <th scope="col" class="px-6 py-3 font-semibold">Registered</th>
+                    <th scope="col" class="px-6 py-3 font-semibold">Passed</th>
+                    <th scope="col" class="px-6 py-3 font-semibold">Pass %</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {tbl.rows.map((r) => (
+                    <tr class="border-b border-[#ebe4df]/60 last:border-0">
+                      <td class="px-6 py-4 font-semibold text-ink">{r.year}</td>
+                      <td class="px-6 py-4 text-ink-soft">{r.registered}</td>
+                      <td class="px-6 py-4 text-ink-soft">{r.passed}</td>
+                      <td class="px-6 py-4">
+                        <span class="font-display text-xl text-brand-700">{r.pct}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Supporting documents -->
+  <section class="container-page py-16 md:py-24">
+    <SectionHeading
+      eyebrow="B · Documents"
+      title="Supporting certificates"
+      intro="Official PDFs for affiliation, fees and the CBSE SARAS form. The form itself is a scanned CBSE template — the tables above are the readable version of the same information."
+    />
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {certificates.map((c) => (
+        <PdfCard title={c.title} desc={c.desc} file={c.file} icon={c.icon} size={c.size} />
+      ))}
+    </div>
+    <p class="mt-8 text-sm text-ink-muted max-w-3xl">
+      Note: Document titles match the actual file contents (verified). The live school site’s “PTA.pdf” is the School Managing Committee list — we label it as SMC here. Parent representatives are included in that SMC download. Prefer this page over the SARAS scan for readable disclosure; download PDFs when you need the stamped official copy.
+    </p>
+  </section>
+</BaseLayout>

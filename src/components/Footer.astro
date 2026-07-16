@@ -1,0 +1,122 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { school, navLinks, stats } from "../data/school";
+
+const year = new Date().getFullYear();
+const telHref = (p: string) => `tel:${p.replace(/[^+\d]/g, "")}`;
+---
+<footer class="mt-0">
+  <!-- Pre-footer CTA -->
+  <section class="relative overflow-hidden">
+    <picture class="absolute inset-0">
+      <source srcset="/images/hero/campus.webp" type="image/webp" />
+      <img src="/images/hero/campus-hi.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" />
+    </picture>
+    <div class="absolute inset-0 overlay-hero"></div>
+    <div class="relative container-page py-16 md:py-20">
+      <div class="max-w-2xl">
+        <span class="eyebrow eyebrow-light">Admissions 2026–27</span>
+        <h2 class="text-display mt-4 heading-light">Ready to visit our campus?</h2>
+        <p class="mt-4 text-lg text-on-dark-soft leading-relaxed max-w-xl">
+          See our classrooms, labs and play fields first-hand. Our admissions team
+          is here to answer every question.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <a href="/admissions#enquire" class="btn btn-primary">
+            Start an enquiry <Icon name="arrow" size={18} />
+          </a>
+          <a href={telHref(school.contact.phones[0])} class="btn btn-ghost-light">
+            <Icon name="phone" size={18} /> {school.contact.phones[0]}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main footer — high-contrast navy -->
+  <div class="bg-navy-950">
+    <div class="container-page py-14 md:py-16">
+      <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
+        <div class="lg:col-span-4">
+          <Logo variant="light" />
+          <p class="mt-5 text-[0.95rem] footer-link leading-relaxed max-w-sm">
+            A pioneer in quality CBSE education in Rajpura — nurturing confident,
+            capable individuals from Nursery to Class XII.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            {stats.slice(0, 2).map((s) => (
+              <div class="rounded-xl bg-white/10 border border-white/15 px-4 py-3">
+                <p class="font-display text-2xl text-gold">{s.value}</p>
+                <p class="text-xs footer-muted mt-0.5">{s.label}</p>
+              </div>
+            ))}
+          </div>
+          <a
+            href={school.social.instagram}
+            rel="noopener"
+            class="mt-6 inline-flex items-center gap-2.5 rounded-xl bg-white/10 border border-white/15 px-4 py-2.5 text-sm footer-link hover:bg-white/15 transition-colors"
+          >
+            <Icon name="instagram" size={18} class="text-gold" />
+            @patelpublicschoolrajpura
+          </a>
+        </div>
+
+        <div class="lg:col-span-2">
+          <p class="footer-label mb-4">Explore</p>
+          <ul class="space-y-2.5">
+            {navLinks.map((l) => (
+              <li>
+                <a href={l.href} class="text-[0.95rem] footer-link transition-colors">{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <p class="footer-label mb-4">Parent resources</p>
+          <ul class="space-y-2.5">
+            <li><a href="/parents" class="text-[0.95rem] footer-link transition-colors">Fee structure & downloads</a></li>
+            <li><a href="/calendar" class="text-[0.95rem] footer-link transition-colors">Academic calendar</a></li>
+            <li><a href="/documents/book-list-2026-27.pdf" class="text-[0.95rem] footer-link transition-colors">Book list 2026–27</a></li>
+            <li><a href="/disclosure" class="text-[0.95rem] footer-link transition-colors">CBSE Mandatory Disclosure</a></li>
+            <li><a href="/academics#results" class="text-[0.95rem] footer-link transition-colors">Board results</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <p class="footer-label mb-4">Contact</p>
+          <address class="not-italic space-y-3">
+            <a href={school.contact.mapLink} rel="noopener" class="flex gap-3 text-[0.95rem] footer-link transition-colors">
+              <Icon name="pin" size={20} class="mt-0.5 shrink-0 text-gold" />
+              <span>{school.contact.address}</span>
+            </a>
+            {school.contact.phones.map((p) => (
+              <a href={telHref(p)} class="flex items-center gap-3 text-[0.95rem] footer-link transition-colors">
+                <Icon name="phone" size={20} class="shrink-0 text-gold" />{p}
+              </a>
+            ))}
+            <a href={`mailto:${school.contact.email}`} class="flex items-center gap-3 text-[0.95rem] footer-link transition-colors break-all">
+              <Icon name="mail" size={20} class="shrink-0 text-gold" />{school.contact.email}
+            </a>
+          </address>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-white/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-sm">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 footer-muted">
+          <span>© {year} {school.name}</span>
+          <span class="hidden sm:inline opacity-40">|</span>
+          <span>Affiliation No. {school.affiliationNo}</span>
+          <span class="hidden sm:inline opacity-40">|</span>
+          <span>School Code {school.schoolCode}</span>
+        </div>
+        <div class="flex items-center gap-5">
+          <a href="/disclosure" class="footer-link transition-colors">CBSE Disclosure</a>
+          <a href="/contact" class="footer-link transition-colors">Contact</a>
+          <a href="/admissions" class="text-gold font-semibold transition-colors">Admissions →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

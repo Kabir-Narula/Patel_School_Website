@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Icon from "../components/Icon.astro";
+import CTASection from "../components/CTASection.astro";
+
+const description =
+  "Academic calendar 2026–27 for Patel Public School, Rajpura — terms, holidays and key school dates.";
+---
+<BaseLayout title="School Calendar" description={description}>
+  <PageHero
+    crumb="School Calendar"
+    eyebrow="Academic year 2026–27"
+    title="School calendar"
+    intro="Official calendar published by the school — terms, holidays and important dates for the session."
+    image="/images/hero/campus.webp"
+  />
+
+  <section class="container-page py-16 md:py-24">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <SectionHeading
+        eyebrow="2026–27"
+        title="Session calendar"
+        intro="View the full calendar below. You can also download the image for printing."
+      />
+      <a
+        href="/images/calendar/cal-2026-27.jpg"
+        download="PPS-School-Calendar-2026-27.jpg"
+        class="btn btn-dark"
+      >
+        <Icon name="download" size={18} /> Download calendar
+      </a>
+    </div>
+
+    <figure class="card overflow-hidden p-2 md:p-4 bg-white">
+      <a href="/images/calendar/cal-2026-27.jpg" target="_blank" rel="noopener" class="block">
+        <picture>
+          <source srcset="/images/calendar/cal-2026-27.webp" type="image/webp" />
+          <img
+            src="/images/calendar/cal-2026-27.jpg"
+            alt="Patel Public School academic calendar for session 2026–27"
+            class="w-full h-auto rounded-xl"
+            loading="eager"
+            decoding="async"
+          />
+        </picture>
+      </a>
+      <figcaption class="px-4 py-3 text-sm text-ink-muted text-center">
+        Tap the image to open full size · Source: school office, session 2026–27
+      </figcaption>
+    </figure>
+
+    <p class="mt-8 text-ink-soft text-center max-w-2xl mx-auto">
+      Dates may be updated by the school during the year. For the latest confirmation, call the office at
+      <a href="tel:01762225340" class="font-semibold text-brand-700 link-underline">01762-225340</a>.
+    </p>
+  </section>
+
+  <CTASection />
+</BaseLayout>

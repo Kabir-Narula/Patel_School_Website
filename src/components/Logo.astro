@@ -1,0 +1,28 @@
+---
+interface Props {
+  class?: string;
+  variant?: "dark" | "light";
+}
+const { class: className = "", variant = "dark" } = Astro.props;
+const ink = variant === "light" ? "#ffffff" : "#3d0c16";
+const sub = variant === "light" ? "rgba(255,255,255,0.78)" : "#6b5e62";
+---
+<span class={`inline-flex items-center gap-3 ${className}`}>
+  <img
+    src="/images/logo.webp"
+    alt="Patel Public School crest"
+    width="52"
+    height="52"
+    class="shrink-0 w-[52px] h-[52px] object-contain"
+    loading="eager"
+    decoding="async"
+  />
+  <span class="flex flex-col leading-tight">
+    <span class="font-display font-semibold tracking-tight text-[1.1rem]" style={`color:${ink}`}>
+      Patel Public School
+    </span>
+    <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] mt-0.5" style={`color:${sub}`}>
+      Rajpura · CBSE Affiliated
+    </span>
+  </span>
+</span>

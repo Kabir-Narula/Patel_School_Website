@@ -1,0 +1,16 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  align?: "left" | "center";
+  as?: "h2" | "h3";
+}
+const { eyebrow, title, intro, align = "left", as = "h2" } = Astro.props;
+const Tag = as;
+---
+<div class:list={["max-w-2xl", align === "center" && "mx-auto text-center"]}>
+  {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+  <Tag class="text-display mt-4">{title}</Tag>
+  {intro && <p class="prose-page mt-4">{intro}</p>}
+</div>

@@ -1,0 +1,28 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  crumb: string;
+  image?: string;
+}
+const { eyebrow, title, intro, crumb, image = "/images/hero/campus.webp" } = Astro.props;
+---
+<section class="relative overflow-hidden min-h-[320px] md:min-h-[400px] flex items-end">
+  <picture class="absolute inset-0">
+    <source srcset={image} type="image/webp" />
+    <img src="/images/hero/campus-hi.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" loading="eager" decoding="async" />
+  </picture>
+  <div class="absolute inset-0 overlay-hero" aria-hidden="true"></div>
+  <div class="relative container-page w-full pt-28 pb-14 md:pt-36 md:pb-16">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm text-white/80 mb-6">
+      <a href="/" class="hover:text-white transition-colors">Home</a>
+      <Icon name="arrow" size={14} class="text-white/50" />
+      <span class="text-white font-medium">{crumb}</span>
+    </nav>
+    <span class="eyebrow eyebrow-light">{eyebrow}</span>
+    <h1 class="text-hero mt-4 max-w-4xl heading-light">{title}</h1>
+    {intro && <p class="mt-5 max-w-2xl text-lg text-on-dark-soft leading-relaxed">{intro}</p>}
+  </div>
+</section>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0f2547"/>
+      <stop offset="1" stop-color="#081733"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(1050 90) scale(520)">
+      <stop stop-color="#eaa61e" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#eaa61e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g transform="translate(96 150)">
+    <path d="M40 0 100 23v47c0 37-25 62-60 76C45 132 20 107 20 70V23z" transform="scale(1.15)" fill="#143156" stroke="#eaa61e" stroke-width="2"/>
+    <path d="M42 108V52h23c12 0 20 7 20 18s-8 18-20 18H52v20z" transform="scale(1.15)" fill="#eaa61e"/>
+  </g>
+  <text x="96" y="430" fill="#ffffff" font-family="Georgia, serif" font-size="72" font-weight="600">Patel Public School</text>
+  <text x="98" y="500" fill="#eaa61e" font-family="Arial, sans-serif" font-size="30" letter-spacing="3">RAJPURA · AFFILIATED TO C.B.S.E., NEW DELHI</text>
+  <text x="98" y="556" fill="#b0c9e8" font-family="Georgia, serif" font-size="30" font-style="italic">I can, I will  higher and higher still.</text>
+</svg>

@@ -1,0 +1,144 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import CTASection from "../components/CTASection.astro";
+import Icon from "../components/Icon.astro";
+import { school, strengths, officeBearers, faculty } from "../data/school";
+
+const description =
+  "About Patel Public School, Rajpura — a pioneer in quality, value-based English-medium education affiliated to CBSE, led by Principal Ms. Chhaya Narula and a 102-strong faculty.";
+---
+<BaseLayout title="About Us" description={description}>
+  <PageHero
+    crumb="About Us"
+    eyebrow="About the school"
+    title="A pioneer in quality education."
+    intro="Patel Public School is a dynamic institution created by dedicated organizers and committed faculty — with English as the medium of instruction and values at its core."
+    image="/images/leadership/management.webp"
+  />
+
+  <!-- Vision -->
+  <section class="container-page py-16 md:py-24 grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-5">
+      <SectionHeading eyebrow="Our vision" title="Education for life, not just for school." />
+      <p class="mt-6 font-display text-2xl text-brand-800 italic">“{school.motto}”</p>
+    </div>
+    <div class="lg:col-span-7 prose-page">
+      <p>
+        <strong>The vision of Patel Public School extends beyond the narrow walls of classrooms
+        and text books.</strong> We provide a stimulating environment where children enjoy learning
+        and are encouraged and challenged to perform to the best of their abilities across an
+        extensive curriculum.
+      </p>
+      <p>
+        In our school environment, children — both inside and outside the classroom — learn to
+        accept responsibility, establish self-discipline and gain ethical values. We believe both
+        teachers and parents play a vital role in a child's growth, and that only through open
+        communication, fruitful discussion and active participation can we lay a strong foundation
+        together.
+      </p>
+    </div>
+  </section>
+
+  <!-- Strengths -->
+  <section class="bg-white border-y border-brand-900/8 py-16 md:py-24">
+    <div class="container-page">
+      <SectionHeading eyebrow="Our strengths" title="What sets PPS apart" />
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {strengths.map((s) => (
+          <div class="card p-6 flex items-start gap-3">
+            <Icon name="check" size={20} class="mt-0.5 shrink-0 text-accent-500" />
+            <span class="text-ink">{s}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Principal -->
+  <section id="principal" class="container-page py-16 md:py-24 scroll-mt-24 grid lg:grid-cols-12 gap-12 items-start">
+    <div class="lg:col-span-4">
+      <div class="card p-8 bg-paper-grad sticky top-24">
+        <div class="w-24 h-24 rounded-full bg-brand-800 text-white grid place-items-center font-display text-4xl">
+          {school.principal.name.split(" ")[1]?.[0] ?? "N"}
+        </div>
+        <p class="mt-5 font-display text-xl text-brand-900">{school.principal.name}</p>
+        <p class="text-ink-soft">{school.principal.title} · {school.principal.qualification}</p>
+      </div>
+    </div>
+    <div class="lg:col-span-8">
+      <SectionHeading eyebrow="From the Principal's desk" title="Shaping lives, every single day." as="h2" />
+      <div class="prose-page mt-6">
+        <p>
+          Education has been differently defined by different people at different times, but the
+          consensus has always been on the all-round and harmonious development of the human
+          personality — drawing out the best in the child, discovering their potential and honing
+          it to equip them for a wholesome life and useful place in society.
+        </p>
+        <p>
+          With the advancement of knowledge, science and technology, life is under a constant
+          process of change. The school is both a custodian of tradition and a powerful agent of
+          social change. As Rudyard Kipling said, <em>“there is nothing, except a good mother, so
+          worthy of honour as a good school.”</em> It is the duty of a good school to provide the
+          best of people, material and method for the benefit of its students.
+        </p>
+        <p>
+          At Patel Public School we make earnest efforts to transform and enlighten our children.
+          We prepare them for life, keeping a balance between healthy tradition and potential
+          modernity — with a passion to perform and a zeal to serve society through sound, quality
+          education.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Faculty stats -->
+  <section class="bg-white border-y border-brand-900/8 py-16 md:py-24">
+    <div class="container-page grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5">
+        <SectionHeading eyebrow="Our faculty" title="102 educators. One shared purpose." />
+        <p class="prose-page mt-6">
+          A dynamic, dedicated and well-experienced team maintains a healthy 1:35 teacher–section
+          ratio, supported by a special educator and a counsellor & wellness teacher.
+        </p>
+      </div>
+      <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+        {faculty.map((f) => (
+          <div class="card p-6 flex items-center justify-between gap-4">
+            <span class="text-ink">{f.label}</span>
+            <span class="font-display text-3xl text-brand-700">{f.value}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership -->
+  <section class="container-page py-16 md:py-24">
+    <SectionHeading
+      eyebrow="Management"
+      title="Our office bearers"
+      intro="A dedicated management team bringing vision, guidance and a deep commitment to education — working closely with teachers, parents and the community."
+    />
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+      {officeBearers.map((o) => (
+        <div class="card overflow-hidden text-center">
+          {o.photo ? (
+            <img src={o.photo} alt={o.name} class="w-full aspect-square object-cover object-top" loading="lazy" />
+          ) : (
+            <div class="w-full aspect-square bg-brand-50 text-brand-700 grid place-items-center font-display text-4xl">
+              {o.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
+            </div>
+          )}
+          <div class="p-5">
+            <p class="font-semibold text-ink">{o.name}</p>
+            <p class="text-sm text-accent-700 font-semibold mt-1">{o.role}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>
