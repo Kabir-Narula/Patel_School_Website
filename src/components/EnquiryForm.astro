@@ -77,9 +77,11 @@ const subject =
 </form>
 
 <script>
-  const form = document.getElementById("pps-form") as HTMLFormElement | null;
-  const status = document.getElementById("form-status");
-  if (form && status) {
+  // The form re-renders on view-transition swaps — (re)bind per page load.
+  document.addEventListener("astro:page-load", () => {
+    const form = document.getElementById("pps-form") as HTMLFormElement | null;
+    const status = document.getElementById("form-status");
+    if (form && status) {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
@@ -122,5 +124,6 @@ const subject =
         if (label) label.textContent = "Submit enquiry";
       }
     });
-  }
+    }
+  });
 </script>

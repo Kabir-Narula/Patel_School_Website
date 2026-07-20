@@ -5,29 +5,10 @@ import SectionHeading from "../components/SectionHeading.astro";
 import PdfCard from "../components/PdfCard.astro";
 import Icon from "../components/Icon.astro";
 import { formatFileSize } from "../lib/format";
-import { school, results, faculty } from "../data/school";
+import { school, results, faculty, generalInfo, infrastructure } from "../data/school";
 
 const description =
   "CBSE Mandatory Public Disclosure (Appendix IX) for Patel Public School, Rajpura — affiliation, results, staff and infrastructure.";
-
-const generalInfo = [
-  ["Name of the School", "Patel Public School"],
-  ["Affiliation No.", school.affiliationNo],
-  ["School Code", school.schoolCode],
-  ["Complete Address", "Near P.M.N. College, Rajpura, Punjab 140401"],
-  ["Principal", `${school.principal.name} (${school.principal.qualification})`],
-  ["School Email", school.contact.email],
-  ["Contact", "01762-225298, 01762-225340"],
-];
-
-const infrastructure = [
-  ["Total campus area", "12,140.57 sq. m"],
-  ["No. & size of classrooms", "70 (21 × 19)"],
-  ["No. & size of laboratories", "6 (25 × 13)"],
-  ["Internet facility", "Yes"],
-  ["Girls' toilets", "16"],
-  ["Boys' toilets", "16"],
-];
 
 const certificates = [
   {

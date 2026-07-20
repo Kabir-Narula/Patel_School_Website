@@ -2,7 +2,7 @@ import re
 import html
 from pathlib import Path
 
-t = Path("public/images/raw/mpd-page.html").read_text(encoding="utf-8")
+t = Path("assets/raw/mpd-page.html").read_text(encoding="utf-8")
 idx = t.lower().find("documents and information")
 chunk = t[idx : idx + 35000]
 rows = re.findall(r"<tr[^>]*>(.*?)</tr>", chunk, re.I | re.S)
@@ -34,14 +34,14 @@ try:
         "water-health.jpeg",
         "sexual-harassment.pdf",
     ]:
-        p = Path("public/images/raw/mpd-downloads") / name
+        p = Path("assets/raw/mpd-downloads") / name
         print("\n###", name)
         if p.suffix.lower() == ".pdf":
             import fitz
 
             doc = fitz.open(p)
             pix = doc[0].get_pixmap(matrix=fitz.Matrix(2, 2))
-            img_path = Path("public/images/raw/pdf-previews") / f"_ocr_{name}.png"
+            img_path = Path("assets/raw/pdf-previews") / f"_ocr_{name}.png"
             pix.save(img_path)
             doc.close()
             text = pytesseract.image_to_string(Image.open(img_path))
@@ -61,7 +61,7 @@ except Exception as e:
         "sexual-harassment.pdf",
         "deo-certificate.pdf",
     ]:
-        p = Path("public/images/raw/mpd-downloads") / name
+        p = Path("assets/raw/mpd-downloads") / name
         print("\n###", name, p.stat().st_size)
         try:
             doc = fitz.open(p)

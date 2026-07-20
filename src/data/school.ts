@@ -17,6 +17,7 @@ export const school = {
     name: "Ms. Chhaya Narula",
     qualification: "M.A., B.Ed.",
     title: "Principal",
+    photo: "/images/leadership/principal.webp",
   },
   contact: {
     address: "P.M.N. College Road, Near P.M.N. College, Rajpura, Punjab 140401",
@@ -183,6 +184,27 @@ export const faculty = [
   { label: "Primary Teachers (PRT)", value: 44 },
   { label: "Special Educator", value: 1 },
   { label: "Counsellor & Wellness Teacher", value: 1 },
+] as const;
+
+/** CBSE MPD (Appendix IX · A) — general information. */
+export const generalInfo = [
+  ["Name of the School", school.name],
+  ["Affiliation No.", school.affiliationNo],
+  ["School Code", school.schoolCode],
+  ["Complete Address", "Near P.M.N. College, Rajpura, Punjab (140401)"],
+  ["Principal", `${school.principal.name} (${school.principal.qualification})`],
+  ["School Email", school.contact.email],
+  ["Contact", school.contact.phones.join(", ")],
+] as const;
+
+/** CBSE MPD (Appendix IX · E) — infrastructure. */
+export const infrastructure = [
+  ["Total campus area", "12,140.57 sq. m"],
+  ["No. & size of classrooms", "70 (21 × 19)"],
+  ["No. & size of laboratories", "6 (25 × 13)"],
+  ["Internet facility", "Yes"],
+  ["Girls' toilets", "16"],
+  ["Boys' toilets", "16"],
 ] as const;
 
 /** Recent news / achievements (from the live site + Instagram). */

@@ -21,6 +21,8 @@ pnpm-debug.log*
 Thumbs.db
 
 # local working / preview assets (not needed in deploy)
-public/images/raw/
+assets/raw/
+new updates/
+deploy-hostinger.zip
 scripts/__pycache__/
 *.pyc

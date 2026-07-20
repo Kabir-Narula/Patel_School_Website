@@ -6,7 +6,7 @@ from pathlib import Path
 url = "https://patelpublic.com/mendatory-public-disclosure/"
 req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
 html_text = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
-Path("public/images/raw/mpd-page.html").write_text(html_text, encoding="utf-8")
+Path("assets/raw/mpd-page.html").write_text(html_text, encoding="utf-8")
 
 links = re.findall(r'href=["\']([^"\']+)["\']', html_text)
 uploads = [html.unescape(l) for l in links if "wp-content/uploads" in l or l.lower().endswith(".pdf")]

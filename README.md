@@ -32,9 +32,10 @@ Drop official files into `public/documents/` using these names:
 
 - `fee-structure-2026-27.pdf`
 - `book-list-2026-27.pdf`
-- `school-calendar-2026-27.pdf`
-- `mandatory-public-disclosure.pdf`
+- `mandatory-public-disclosure.pdf` (plus the supporting certificate PDFs linked from `/disclosure`)
 - Optional per-class: `book-list-nursery.pdf`, `book-list-class-1.pdf`, …
+
+The session calendar is an image, not a PDF — replace `public/images/calendar/cal-2026-27.jpg` (and regenerate the matching `.webp`) to update the `/calendar` page.
 
 No code change required — replace the file and redeploy.
 

@@ -59,12 +59,21 @@ const description =
   <!-- Principal -->
   <section id="principal" class="container-page py-16 md:py-24 scroll-mt-24 grid lg:grid-cols-12 gap-12 items-start">
     <div class="lg:col-span-4">
-      <div class="card p-8 bg-paper-grad sticky top-24">
-        <div class="w-24 h-24 rounded-full bg-brand-800 text-white grid place-items-center font-display text-4xl">
-          {school.principal.name.split(" ")[1]?.[0] ?? "N"}
+      <div class="card overflow-hidden sticky top-24">
+        <img
+          src={school.principal.photo}
+          alt={`${school.principal.name}, ${school.principal.title} of Patel Public School`}
+          width="600"
+          height="750"
+          class="w-full aspect-[4/5] object-cover object-top"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="p-7 bg-paper-grad">
+          <p class="font-display text-xl text-brand-900">{school.principal.name}</p>
+          <p class="text-ink-soft">{school.principal.title} · {school.principal.qualification}</p>
+          <p class="mt-3 text-sm text-ink-muted">FAP National Awards 2025 — “Pride of School” recipient.</p>
         </div>
-        <p class="mt-5 font-display text-xl text-brand-900">{school.principal.name}</p>
-        <p class="text-ink-soft">{school.principal.title} · {school.principal.qualification}</p>
       </div>
     </div>
     <div class="lg:col-span-8">

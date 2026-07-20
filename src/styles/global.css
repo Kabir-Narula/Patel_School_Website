@@ -246,6 +246,7 @@ p { text-wrap: pretty; }
 .animate-rise { animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
 .bg-section-alt { background-color: var(--color-paper-2); }
+.bg-paper-grad { background: linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper-2) 100%); }
 
 .reveal {
   opacity: 0;

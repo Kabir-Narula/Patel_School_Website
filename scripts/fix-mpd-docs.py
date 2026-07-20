@@ -5,7 +5,7 @@ import fitz  # pymupdf
 
 BASE = "https://patelpublic.com"
 OUT = Path("public/documents")
-PREV = Path("public/images/raw/pdf-previews")
+PREV = Path("assets/raw/pdf-previews")
 PREV.mkdir(parents=True, exist_ok=True)
 
 FILES = {
@@ -25,7 +25,7 @@ FILES = {
     "fee-structure-scanned.pdf": "/wp-content/uploads/2026/05/fee-structure-scanned.pdf",
 }
 
-RAW = Path("public/images/raw/mpd-downloads")
+RAW = Path("assets/raw/mpd-downloads")
 RAW.mkdir(parents=True, exist_ok=True)
 
 

@@ -3,7 +3,7 @@ from pathlib import Path
 import shutil
 import fitz
 
-RAW = Path("public/images/raw/mpd-downloads")
+RAW = Path("assets/raw/mpd-downloads")
 OUT = Path("public/documents")
 
 

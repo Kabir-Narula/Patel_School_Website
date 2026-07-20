@@ -25,7 +25,7 @@ candidates = [
     "https://patelpublic.com/wp-content/uploads/2023/02/logo.png",
 ]
 
-out = Path("public/images/raw/logo-candidates")
+out = Path("assets/raw/logo-candidates")
 out.mkdir(parents=True, exist_ok=True)
 for url in candidates:
     try:

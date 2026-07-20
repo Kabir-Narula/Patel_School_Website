@@ -84,29 +84,52 @@ const isActive = (href: string) =>
 </header>
 
 <script>
-  const toggle = document.getElementById("menu-toggle");
-  const menu = document.getElementById("mobile-menu");
-  const header = document.getElementById("site-header");
-
-  if (toggle && menu) {
-    toggle.addEventListener("click", () => {
-      const open = menu.classList.toggle("hidden") === false;
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    });
-    menu.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => {
-        menu.classList.add("hidden");
-        toggle.setAttribute("aria-expanded", "false");
-      })
-    );
+  function closeMenu() {
+    const menu = document.getElementById("mobile-menu");
+    const toggle = document.getElementById("menu-toggle");
+    if (!menu || !toggle || menu.classList.contains("hidden")) return;
+    menu.classList.add("hidden");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open menu");
   }
 
-  // Elevate header on scroll for depth.
-  if (header) {
-    const onScroll = () =>
-      header.classList.toggle("shadow-lg", window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+  // Element bindings — header re-renders on every view-transition swap,
+  // so (re)attach on each page load.
+  document.addEventListener("astro:page-load", () => {
+    const toggle = document.getElementById("menu-toggle");
+    const menu = document.getElementById("mobile-menu");
+    const header = document.getElementById("site-header");
+
+    if (toggle && menu) {
+      toggle.addEventListener("click", () => {
+        const open = menu.classList.toggle("hidden") === false;
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      });
+      menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+    }
+
+    if (header) header.classList.toggle("shadow-lg", window.scrollY > 8);
+  });
+
+  // Global listeners — attach once (script module persists across swaps).
+  let globalsBound = false;
+  if (!globalsBound) {
+    globalsBound = true;
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMenu();
+    });
+    document.addEventListener("click", (e) => {
+      const header = document.getElementById("site-header");
+      if (header && e.target instanceof Node && !header.contains(e.target)) closeMenu();
+    });
+    window.addEventListener(
+      "scroll",
+      () => {
+        const header = document.getElementById("site-header");
+        if (header) header.classList.toggle("shadow-lg", window.scrollY > 8);
+      },
+      { passive: true }
+    );
   }
 </script>

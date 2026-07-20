@@ -5,7 +5,7 @@ import SectionHeading from "../components/SectionHeading.astro";
 import PdfCard from "../components/PdfCard.astro";
 import Icon from "../components/Icon.astro";
 import { formatFileSize } from "../lib/format";
-import { school, grades, results } from "../data/school";
+import { results, generalInfo, infrastructure, faculty } from "../data/school";
 
 const description =
   "Parent resources for Patel Public School, Rajpura — fee structure, book lists (2026–27), academic calendar and the CBSE Mandatory Public Disclosure.";
@@ -49,30 +49,9 @@ const quickLinks = [
   },
 ];
 
-const generalInfo = [
-  ["Name of the School", "Patel Public School"],
-  ["Affiliation No.", school.affiliationNo],
-  ["School Code", school.schoolCode],
-  ["Complete Address", "Near P.M.N College, Rajpura, Punjab (140401)"],
-  ["Principal", "Ms. Chhaya Narula (M.A., B.Ed.)"],
-  ["School Email", school.contact.email],
-  ["Contact", "01762-225298, 01762-225340"],
-];
-
-const infrastructure = [
-  ["Total campus area", "12,140.57 sq. m"],
-  ["No. & size of classrooms", "70 (21 × 19)"],
-  ["No. & size of laboratories", "6 (25 × 13)"],
-  ["Internet facility", "Yes"],
-  ["Girls' toilets", "16"],
-  ["Boys' toilets", "16"],
-];
-
 const staff = [
   ["Total teachers", "102"],
-  ["Post Graduate Teachers (PGT)", "23"],
-  ["Trained Graduate Teachers (TGT)", "35"],
-  ["Primary Teachers (PRT)", "44"],
+  ...faculty.slice(0, 3).map((f) => [f.label, String(f.value)]),
   ["Teacher–section ratio", "1:35"],
   ["Special educator / Counsellor", "1 / 1"],
 ];

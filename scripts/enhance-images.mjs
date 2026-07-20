@@ -10,7 +10,7 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, "..");
 const img = path.join(root, "public", "images");
-const raw = path.join(img, "raw");
+const raw = path.join(root, "assets", "raw");
 
 async function ensure(dir) {
   await fs.mkdir(dir, { recursive: true });

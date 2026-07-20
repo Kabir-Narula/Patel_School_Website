@@ -5,7 +5,7 @@ import re
 import shutil
 
 DOCS = Path("public/documents")
-PREV = Path("public/images/raw/pdf-previews/final")
+PREV = Path("assets/raw/pdf-previews/final")
 PREV.mkdir(parents=True, exist_ok=True)
 
 # Expected document identity keywords (any match = pass for that label)
@@ -98,8 +98,8 @@ def main():
     lines = ["# PDF Audit Report\n"]
     for status, name, pages, size_kb, detail, text_note, preview in report:
         lines.append(f"## {name}\n- status: **{status}**\n- pages: {pages}\n- size: {size_kb} KB\n- detail: {detail}\n- preview: `{preview}`\n")
-    Path("public/images/raw/pdf-audit-report.md").write_text("\n".join(lines), encoding="utf-8")
-    print("\nWrote public/images/raw/pdf-audit-report.md")
+    Path("assets/raw/pdf-audit-report.md").write_text("\n".join(lines), encoding="utf-8")
+    print("\nWrote assets/raw/pdf-audit-report.md")
 
 
 if __name__ == "__main__":
